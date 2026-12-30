@@ -1,0 +1,1905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HU — 2027 Business Projection Presentation</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            hu: {
+              bg: '#ffffff',
+              surface: '#ffffff',
+              surfaceLight: '#eef6e6',
+              border: '#dbe7d2',
+              lime: '#8dc851',
+              limeHover: '#7ab83f',
+              cream: '#06301f',
+              sage: '#526b5e',
+              amber: '#f0b44c',
+              coral: '#e87a6b'
+            }
+          },
+          fontFamily: {
+            display: ['"Montserrat"', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Global Theme & Boardroom Atmospheric Background */
+    body {
+      background-color: #ffffff;
+      background-image:
+        radial-gradient(circle at 90% 10%, rgba(150, 201, 89, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 10% 90%, rgba(141,200,81,0.10) 0%, transparent 55%),
+        radial-gradient(rgba(150, 201, 89, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px;
+      background-attachment: fixed;
+      color: #06301f;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Tabular numbers so AED columns align perfectly on projectors */
+    .num {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+    }
+
+    /* Glassmorphic Emerald Cards */
+    .hu-card {
+      background: #ffffff;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid #dbe7d2;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+    }
+    .hu-card:hover {
+      border-color: rgba(150, 201, 89, 0.5);
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Sliding Pill Indicator for Major Tabs */
+    #tab-indicator {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Tab Panel Entrance Animation */
+    .tab-panel {
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    .tab-panel.active {
+      display: block;
+      animation: panelFadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes panelFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Smooth CSS Accordion Expand/Collapse */
+    .accordion-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+      opacity: 0;
+    }
+    .accordion-body > div {
+      overflow: hidden;
+    }
+    .accordion-item.open .accordion-body {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .accordion-chevron {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Level 3 Slide-Over Drill-Down Drawer */
+    #drill-drawer {
+      transform: translateX(105%);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #drill-drawer.open {
+      transform: translateX(0);
+    }
+    #drill-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    #drill-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Animated Horizontal Bar Fill */
+    .bar-fill {
+      transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Interactive Chart Slices & Funnel Stages */
+    .chart-slice {
+      transition: transform 0.22s ease, opacity 0.22s ease, filter 0.22s ease;
+      transform-origin: center;
+      cursor: pointer;
+    }
+    .chart-slice:hover {
+      opacity: 1;
+      filter: brightness(1.12) drop-shadow(0 0 8px rgba(150, 201, 89, 0.35));
+    }
+    .funnel-step {
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+      cursor: pointer;
+    }
+    .funnel-step:hover {
+      transform: translateX(4px);
+      border-color: #8dc851;
+      box-shadow: 0 10px 26px -12px rgba(150, 201, 89, 0.35);
+    }
+
+    /* Floating Chart Tooltip */
+    #chart-tooltip {
+      position: fixed;
+      z-index: 60;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -115%);
+      transition: opacity 0.14s ease;
+    }
+
+    /* Subtle Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #ffffff; }
+    ::-webkit-scrollbar-thumb { background: #dbe7d2; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(150, 201, 89, 0.55); }
+  
+    /* HU storefront theme */
+    body{background-image:none}
+    .text-hu-lime{color:#35701a!important}.text-hu-amber{color:#9a5b00!important}.text-hu-bg{color:#06301f!important}
+    .text-emerald-300{color:#35701a!important}
+    .hu-strip{background:#8dc851;color:#06301f;text-align:center;font-size:13px;font-weight:600;padding:7px}
+    .hero{background:linear-gradient(160deg,#000 0%,#06301f 45%,#2f6b2a 100%);color:#fff;border-radius:18px;padding:28px;display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+    .hero h2{font:600 26px/1.3 Montserrat,sans-serif}.hero p{color:#d5e6cf;font-size:14px;margin-top:8px}
+    .coins{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:300px}
+    .coins i{aspect-ratio:1;border-radius:50%;transition:opacity .2s,background .2s}
+    .key{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+    .key button{border:1px solid #ffffff55;border-radius:99px;padding:6px 12px;font-size:13px}
+    .key button[aria-pressed=true]{background:#fff;color:#06301f}
+    .hero input{width:100%;accent-color:#8dc851;margin:6px 0 14px}
+    .hint{border-left:4px solid #8dc851;background:#f1f8ea;padding:10px 14px;border-radius:8px;font-size:14px}
+    .split{display:flex;gap:24px;align-items:center;flex-wrap:wrap}.split>div:first-child{flex:1 1 220px;max-width:300px}
+    .pills{display:flex;flex-direction:column;gap:12px;flex:1 1 180px}
+    .pills span{color:#fff;border-radius:99px;padding:12px 20px;font:700 18px Montserrat,sans-serif;text-shadow:0 1px 2px #0007}
+    .pills .blink{animation:blink 1s ease-in-out infinite}
+    @keyframes blink{50%{opacity:.35}}
+    @media (prefers-reduced-motion:reduce){.pills .blink{animation:none}}
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-hu-lime selection:text-hu-bg">
+
+  <!-- ======================================================== -->
+  <!-- TOP HEADER: BRAND LOGO, 4 MAJOR TABS & FULLSCREEN        -->
+  <!-- ======================================================== -->
+  <div class="hu-strip">HU 2027 business plan. All amounts in AED. Cost and future-stock figures are placeholders.</div>
+  <header class="sticky top-0 z-30 border-b border-hu-border bg-hu-bg/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row items-center justify-between gap-3">
+      
+      <!-- Brand Logo (Inline SVG Recreation) -->
+      <div class="flex items-center gap-3 shrink-0 cursor-pointer" onclick="switchTab(0)" title="HU — Made For Happy Users">
+        <svg viewBox="0 0 212 92" class="h-11 sm:h-12 w-auto" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="HU Made For Happy Users Logo">
+          <!-- H Top Cream Bars -->
+          <rect x="26" y="10" width="18" height="21" rx="2" fill="#06301f"/>
+          <rect x="66" y="10" width="18" height="21" rx="2" fill="#06301f"/>
+          <!-- H Lower Lime Green Vertical Stems -->
+          <rect x="26" y="45" width="18" height="26" rx="2" fill="#8dc851"/>
+          <rect x="66" y="45" width="18" height="26" rx="2" fill="#8dc851"/>
+          <!-- H Smiling Lime Green Curved Crossbar -->
+          <path d="M21 36C31 53 79 53 89 36" stroke="#8dc851" stroke-width="11" stroke-linecap="round"/>
+          <!-- U Cream Curved Letter -->
+          <path d="M107 10V46C107 60.5 117.5 68 131 68C144.5 68 155 60.5 155 46V28" stroke="#06301f" stroke-width="18" stroke-linecap="butt"/>
+          <!-- Lime Dot above U right stem -->
+          <circle cx="155" cy="14" r="8.5" fill="#8dc851"/>
+          <!-- Caption -->
+          <text x="105" y="87" text-anchor="middle" fill="#526b5e" font-family="'Montserrat', sans-serif" font-weight="700" font-size="8.2" letter-spacing="2.4">MADE FOR HAPPY USERS</text>
+        </svg>
+        <div class="hidden xl:block pl-3 border-l border-hu-border">
+          <div class="text-xs font-bold text-hu-cream tracking-wide">2027 PROJECTION</div>
+          <div class="text-[11px] text-hu-sage">Boardroom Deck</div>
+        </div>
+      </div>
+
+      <!-- 4 Major Tabs with Animated Sliding Pill -->
+      <nav class="relative bg-hu-surface p-1 rounded-2xl border border-hu-border flex items-center w-full sm:w-auto overflow-x-auto" aria-label="Primary Sections">
+        <div id="tab-indicator" class="absolute top-1 bottom-1 left-1 bg-hu-lime rounded-xl shadow-lg shadow-hu-lime/20 pointer-events-none"></div>
+        <button data-tab="0" onclick="switchTab(0)" class="tab-btn relative z-10 flex-1 sm:flex-none px-4 sm:px-5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm whitespace-nowrap transition-colors text-hu-bg">
+          Overview
+        </button>
+        <button data-tab="1" onclick="switchTab(1)" class="tab-btn relative z-10 flex-1 sm:flex-none px-4 sm:px-5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm whitespace-nowrap transition-colors text-hu-cream hover:text-hu-lime">
+          Sales
+        </button>
+        <button data-tab="2" onclick="switchTab(2)" class="tab-btn relative z-10 flex-1 sm:flex-none px-4 sm:px-5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm whitespace-nowrap transition-colors text-hu-cream hover:text-hu-lime">
+          Purchase
+        </button>
+        <button data-tab="3" onclick="switchTab(3)" class="tab-btn relative z-10 flex-1 sm:flex-none px-4 sm:px-5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm whitespace-nowrap transition-colors text-hu-cream hover:text-hu-lime">
+          Finance
+        </button>
+      </nav>
+
+      <!-- Fullscreen & Presentation Status -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-hu-surface border border-hu-border text-[11px] font-medium text-hu-sage">
+          <span class="w-2 h-2 rounded-full bg-hu-lime animate-pulse"></span>
+          AED Currency
+        </span>
+        <button onclick="toggleFullscreen()" class="px-3 py-2 rounded-xl bg-hu-surface border border-hu-border hover:border-hu-lime hover:text-hu-lime text-hu-cream text-xs font-semibold flex items-center gap-1.5 transition-all" title="Toggle Fullscreen Projector Mode">
+          <svg id="fs-enter" class="w-4 h-4 text-hu-lime" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8V5a2 2 0 012-2h3m8 0h3a2 2 0 012 2v3m0 8v3a2 2 0 01-2 2h-3M8 21H5a2 2 0 01-2-2v-3"/>
+          </svg>
+          <svg id="fs-exit" class="w-4 h-4 text-hu-lime hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 4v3a2 2 0 01-2 2H4m11-5v3a2 2 0 002 2h3M9 20v-3a2 2 0 00-2-2H4m11 5v-3a2 2 0 012-2h3"/>
+          </svg>
+          <span class="hidden sm:inline">Fullscreen</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Interactive Chart Tooltip -->
+  <div id="chart-tooltip" class="px-3 py-2 rounded-xl bg-[#ffffff]/95 border border-hu-lime/50 shadow-2xl text-xs backdrop-blur-md">
+    <div id="tt-title" class="font-bold text-hu-cream"></div>
+    <div id="tt-val" class="font-display font-extrabold text-hu-lime num mt-0.5"></div>
+    <div id="tt-sub" class="text-[10px] text-hu-sage"></div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MAIN CONTENT WORKSPACE                                   -->
+  <!-- ======================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ====================================================== -->
+    <!-- TAB 1: OVERVIEW (2027 BALANCE SHEET & EXECUTIVE P&L)   -->
+    <!-- ====================================================== -->
+    <section id="panel-0" class="tab-panel active space-y-6">
+      <div class="hero">
+        <div>
+          <h2 id="story-title"></h2>
+          <label class="block mt-5 text-sm">What if we reach <b id="whatif-val">100%</b> of the sales plan?
+            <input type="range" id="whatif" min="40" max="130" value="100" oninput="renderStory()"></label>
+          <p>Goods cost moves with sales. Running costs stay the same. The figures below this box always show the 100% plan.</p>
+        </div>
+        <div class="split"><div><div class="coins" id="coins" aria-hidden="true"></div><p id="coin-note"></p></div><div class="pills" id="story-key" aria-live="polite"></div></div>
+      </div>
+
+      <!-- Header & Period Switcher -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-hu-lime/15 border border-hu-lime/30 text-hu-lime text-xs font-bold uppercase tracking-wider mb-2">
+            2027 Executive Balance Sheet
+          </div>
+          <h1 class="font-display font-extrabold text-2xl sm:text-4xl text-hu-cream tracking-tight">
+            Inflows vs. Outflows &amp; <span class="text-hu-lime">Profitability</span>
+          </h1>
+          <p class="text-hu-sage text-sm mt-1">
+            Combined Current Stock (Real PDF Data) + Upcoming Stock, Purchase COGS &amp; Finance OpEx (Placeholders).
+          </p>
+        </div>
+
+        <!-- Live Period Selector -->
+        <div class="inline-flex bg-hu-surface p-1 rounded-xl border border-hu-border self-start md:self-auto" id="overview-period-bar">
+          <button data-period="daily" onclick="setOverviewPeriod('daily')" class="ov-period-btn px-3 py-1.5 rounded-lg text-xs font-bold text-hu-sage hover:text-hu-cream transition-all">Daily</button>
+          <button data-period="weekly" onclick="setOverviewPeriod('weekly')" class="ov-period-btn px-3 py-1.5 rounded-lg text-xs font-bold text-hu-sage hover:text-hu-cream transition-all">Weekly</button>
+          <button data-period="monthly" onclick="setOverviewPeriod('monthly')" class="ov-period-btn px-3 py-1.5 rounded-lg text-xs font-bold text-hu-sage hover:text-hu-cream transition-all">Monthly</button>
+          <button data-period="yearly" onclick="setOverviewPeriod('yearly')" class="ov-period-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-hu-lime text-hu-bg transition-all">Yearly</button>
+        </div>
+      </div>
+
+      <!-- Top KPI Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4" id="overview-kpis">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Visual Row 1: Interactive Revenue-to-Profit Funnel + Expense Donut Pie -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 hu-card rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="font-display font-bold text-lg text-hu-cream">Revenue-to-Profit Funnel</h2>
+              <p class="text-xs text-hu-sage">Click any stage to inspect conversion % &amp; drill down</p>
+            </div>
+            <span class="text-xs font-semibold text-hu-lime bg-hu-lime/10 border border-hu-lime/25 px-2.5 py-1 rounded-lg self-start sm:self-auto" id="bridge-period-label">Yearly View (2027)</span>
+          </div>
+          <div id="overview-funnel" class="space-y-2.5"></div>
+        </div>
+
+        <div class="lg:col-span-5 hu-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <h2 class="font-display font-bold text-lg text-hu-cream">Outflow &amp; Capital Pie</h2>
+            <p class="text-xs text-hu-sage mb-3">Purchase COGS vs. Operating Cost Heads</p>
+          </div>
+          <div id="overview-donut" class="flex flex-col sm:flex-row lg:flex-col items-center gap-4"></div>
+        </div>
+      </div>
+
+      <!-- Visual Row 2: 2027 Monthly Trajectory Graph (SVG Line + Bars) -->
+      <div class="hu-card rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="font-display font-bold text-lg text-hu-cream">Profit by month, 2027</h2>
+            <p class="text-xs text-hu-sage">Taller bar means more profit. Figures in thousands of AED. Month-by-month split is an assumption.</p>
+          </div>
+          
+        </div>
+        <div id="overview-trend-chart" class="w-full overflow-x-auto"></div>
+      </div>
+
+      <!-- Side-by-Side Balance Sheet Accordions -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- INFLOWS (Sales Projection) -->
+        <div class="hu-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-hu-border pb-3">
+            <div>
+              <h3 class="font-display font-bold text-lg text-hu-cream">Inflows — Sales Projection</h3>
+              <p class="text-xs text-hu-sage">Click any row to expand breakdown</p>
+            </div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-hu-lime/15 text-hu-lime border border-hu-lime/30">Revenue</span>
+          </div>
+          <div class="space-y-3" id="bs-inflows">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- OUTFLOWS (Purchase + Finance OpEx) -->
+        <div class="hu-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-hu-border pb-3">
+            <div>
+              <h3 class="font-display font-bold text-lg text-hu-cream">Outflows — Purchase &amp; Finance</h3>
+              <p class="text-xs text-hu-sage">Click any row to expand breakdown</p>
+            </div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-hu-amber/15 text-hu-amber border border-hu-amber/30">Expenses</span>
+          </div>
+          <div class="space-y-3" id="bs-outflows">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Profit & Ratio Summary Card -->
+      <div class="hu-card rounded-2xl p-5 sm:p-6 border-hu-lime/30">
+        <div class="accordion-item" id="profit-formula-accordion">
+          <button onclick="this.parentElement.classList.toggle('open')" class="w-full flex items-center justify-between text-left">
+            <div>
+              <h3 class="font-display font-bold text-lg text-hu-cream">Profit &amp; Margin Formulas</h3>
+              <p class="text-xs text-hu-sage">Click to expand exact calculation formulas for Gross Profit, Net Profit &amp; ROI</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-display font-extrabold text-xl text-hu-lime num" id="ov-net-margin-summary">0.0%</span>
+              <svg class="accordion-chevron w-5 h-5 text-hu-sage" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </div>
+          </button>
+          <div class="accordion-body">
+            <div class="pt-4 mt-4 border-t border-hu-border grid grid-cols-1 md:grid-cols-3 gap-4 text-xs" id="profit-formulas-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- TAB 2: SALES (CURRENT STOCK VS UPCOMING STOCK)         -->
+    <!-- ====================================================== -->
+    <section id="panel-1" class="tab-panel space-y-6">
+      <p class="hint"><b>Sales:</b> money coming in. Pick a period, channel or product, then click a card to see its breakdown.</p>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-hu-lime/15 border border-hu-lime/30 text-hu-lime text-xs font-bold uppercase tracking-wider mb-2">
+            Sales Target Matrix
+          </div>
+          <h1 class="font-display font-extrabold text-2xl sm:text-4xl text-hu-cream tracking-tight">
+            Current &amp; Upcoming <span class="text-hu-lime">Stock Sales</span>
+          </h1>
+          <p class="text-hu-sage text-sm mt-1">
+            Filter rapidly across Period, Trade Category &amp; Product Category. Click any card for a Level 3 drill-down.
+          </p>
+        </div>
+
+        <!-- Sub-Section Toggle Pills -->
+        <div class="inline-flex bg-hu-surface p-1 rounded-xl border border-hu-border self-start md:self-auto flex-wrap" id="sales-mode-bar">
+          <button data-mode="combined" onclick="setSalesMode('combined')" class="sales-mode-btn px-3.5 py-2 rounded-lg text-xs font-bold text-hu-sage hover:text-hu-cream transition-all">Combined</button>
+          <button data-mode="current" onclick="setSalesMode('current')" class="sales-mode-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-hu-lime text-hu-bg transition-all">Current Stock (PDF)</button>
+          <button data-mode="upcoming" onclick="setSalesMode('upcoming')" class="sales-mode-btn px-3.5 py-2 rounded-lg text-xs font-bold text-hu-sage hover:text-hu-cream transition-all">Upcoming Stock</button>
+        </div>
+      </div>
+
+      <!-- 3-Way Rapid-Fire Filter Bar -->
+      <div class="hu-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <!-- Period Filter -->
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-hu-sage mr-1">Period:</span>
+            <button data-sp="daily" onclick="setSalesFilter('period', 'daily')" class="sf-period-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-hu-surfaceLight text-hu-cream border border-hu-border hover:border-hu-lime">Daily</button>
+            <button data-sp="weekly" onclick="setSalesFilter('period', 'weekly')" class="sf-period-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-hu-surfaceLight text-hu-cream border border-hu-border hover:border-hu-lime">Weekly</button>
+            <button data-sp="monthly" onclick="setSalesFilter('period', 'monthly')" class="sf-period-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-hu-surfaceLight text-hu-cream border border-hu-border hover:border-hu-lime">Monthly</button>
+            <button data-sp="yearly" onclick="setSalesFilter('period', 'yearly')" class="sf-period-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-hu-lime text-hu-bg border border-hu-lime">Yearly</button>
+          </div>
+
+          <!-- Active Data Badge & Filtered Total -->
+          <div class="flex items-center gap-3">
+            <span id="sales-data-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-hu-lime/20 text-hu-lime border border-hu-lime/35">Real Data (PDF)</span>
+            <div class="text-right">
+              <div class="text-[11px] text-hu-sage">Filtered Total</div>
+              <div id="sales-filtered-total" class="font-display font-extrabold text-xl sm:text-2xl text-hu-lime num">0 AED</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trade Category Filter -->
+        <div class="flex items-center gap-2 flex-wrap pt-3 border-t border-hu-border">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-hu-sage mr-1">Trade:</span>
+          <div id="sales-trade-pills" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Product Category Filter -->
+        <div class="flex items-center gap-2 flex-wrap pt-3 border-t border-hu-border">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-hu-sage mr-1">Product:</span>
+          <div id="sales-prod-pills" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- Upcoming Sub-Breakdown (Only shown in Upcoming/Combined) -->
+      <div id="sales-upcoming-split" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="hu-card rounded-2xl p-4 flex items-center justify-between border-hu-lime/25">
+          <div>
+            <div class="text-xs font-bold text-hu-lime uppercase tracking-wider">Upcoming • Already Paid / Bill Generated</div>
+            <div class="text-[11px] text-hu-sage mt-0.5">Placeholder data ready for future updates</div>
+          </div>
+          <div id="sales-upcoming-paid-val" class="font-display font-extrabold text-xl text-hu-cream num">0 AED</div>
+        </div>
+        <div class="hu-card rounded-2xl p-4 flex items-center justify-between border-hu-amber/30">
+          <div>
+            <div class="text-xs font-bold text-hu-amber uppercase tracking-wider">Upcoming • To Pay / Planned</div>
+            <div class="text-[11px] text-hu-sage mt-0.5">Placeholder data ready for future updates</div>
+          </div>
+          <div id="sales-upcoming-plan-val" class="font-display font-extrabold text-xl text-hu-cream num">0 AED</div>
+        </div>
+      </div>
+
+      <!-- Live Matrix Grid: Donut Pie + Bar Graph + Compact Cards -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+        <div class="xl:col-span-5 hu-card rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-display font-bold text-lg text-hu-cream">Trade Channel Pie</h2>
+            <span class="text-xs text-hu-sage">Click slice or row</span>
+          </div>
+          <div id="sales-trade-pie" class="mb-4"></div>
+          <div id="sales-trade-grid" class="space-y-2"></div>
+        </div>
+
+        <div class="xl:col-span-7 hu-card rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-display font-bold text-lg text-hu-cream">Product Category Graph</h2>
+            <span class="text-xs text-hu-sage">Click any bar to drill down &rarr;</span>
+          </div>
+          <div id="sales-product-bar-graph" class="mb-4"></div>
+          <div id="sales-product-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- TAB 3: PURCHASE (ALREADY BOUGHT VS TO SPEND / PLANNED) -->
+    <!-- ====================================================== -->
+    <section id="panel-2" class="tab-panel space-y-6">
+      <p class="hint"><b>Purchase:</b> what the goods cost us. “Already bought” is committed; “To spend” is still planned. These are estimates.</p>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-hu-amber/15 border border-hu-amber/30 text-hu-amber text-xs font-bold uppercase tracking-wider mb-2">
+            Procurement &amp; COGS Plan
+          </div>
+          <h1 class="font-display font-extrabold text-2xl sm:text-4xl text-hu-cream tracking-tight">
+            Purchase <span class="text-hu-lime">Expenses &amp; Plan</span>
+          </h1>
+          <p class="text-hu-sage text-sm mt-1">
+            Compare procurement spend side-by-side with Sales using the same 3-way filter bar. (Placeholder COGS ~58–65%)
+          </p>
+        </div>
+
+        <!-- Sub-Section Toggle Pills -->
+        <div class="inline-flex bg-hu-surface p-1 rounded-xl border border-hu-border self-start md:self-auto flex-wrap" id="purchase-mode-bar">
+          <button data-mode="combined" onclick="setPurchaseMode('combined')" class="pur-mode-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-hu-lime text-hu-bg transition-all">Combined</button>
+          <button data-mode="bought" onclick="setPurchaseMode('bought')" class="pur-mode-btn px-3.5 py-2 rounded-lg text-xs font-bold text-hu-sage hover:text-hu-cream transition-all">Already Bought</button>
+          <button data-mode="planned" onclick="setPurchaseMode('planned')" class="pur-mode-btn px-3.5 py-2 rounded-lg text-xs font-bold text-hu-sage hover:text-hu-cream transition-all">To Spend / Planned</button>
+        </div>
+      </div>
+
+      <!-- 3-Way Filter Bar -->
+      <div class="hu-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-hu-sage mr-1">Period:</span>
+            <button data-pp="daily" onclick="setPurchaseFilter('period', 'daily')" class="pf-period-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-hu-surfaceLight text-hu-cream border border-hu-border hover:border-hu-lime">Daily</button>
+            <button data-pp="weekly" onclick="setPurchaseFilter('period', 'weekly')" class="pf-period-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-hu-surfaceLight text-hu-cream border border-hu-border hover:border-hu-lime">Weekly</button>
+            <button data-pp="monthly" onclick="setPurchaseFilter('period', 'monthly')" class="pf-period-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-hu-surfaceLight text-hu-cream border border-hu-border hover:border-hu-lime">Monthly</button>
+            <button data-pp="yearly" onclick="setPurchaseFilter('period', 'yearly')" class="pf-period-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-hu-lime text-hu-bg border border-hu-lime">Yearly</button>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-hu-amber/20 text-hu-amber border border-hu-amber/35">Placeholder Data</span>
+            <div class="text-right">
+              <div class="text-[11px] text-hu-sage">Total Purchase Cost</div>
+              <div id="purchase-filtered-total" class="font-display font-extrabold text-xl sm:text-2xl text-hu-amber num">0 AED</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap pt-3 border-t border-hu-border">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-hu-sage mr-1">Trade:</span>
+          <div id="purchase-trade-pills" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap pt-3 border-t border-hu-border">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-hu-sage mr-1">Product:</span>
+          <div id="purchase-prod-pills" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      <!-- Purchase Matrix Grid: Donut Split + Comparison Graph + Cards -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+        <div class="xl:col-span-5 hu-card rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-display font-bold text-lg text-hu-cream">Bought vs. Planned Donut</h2>
+            <span class="text-xs text-hu-sage">Procurement split</span>
+          </div>
+          <div id="purchase-split-donut" class="mb-4"></div>
+          <div id="purchase-trade-grid" class="space-y-2"></div>
+        </div>
+
+        <div class="xl:col-span-7 hu-card rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-display font-bold text-lg text-hu-cream">Sales vs. Purchase Graph</h2>
+            <span class="text-xs text-hu-sage">Click any category to drill down</span>
+          </div>
+          <div id="purchase-compare-graph" class="mb-4"></div>
+          <div id="purchase-product-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- TAB 4: FINANCE (ALREADY INVESTED VS NEED TO INVEST)    -->
+    <!-- ====================================================== -->
+    <section id="panel-3" class="tab-panel space-y-6">
+      <p class="hint"><b>Finance:</b> running costs such as salaries, rent and marketing. Click a cost line for detail. These are placeholder budgets.</p>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-hu-lime/15 border border-hu-lime/30 text-hu-lime text-xs font-bold uppercase tracking-wider mb-2">
+            Capital &amp; Operating Expenses
+          </div>
+          <h1 class="font-display font-extrabold text-2xl sm:text-4xl text-hu-cream tracking-tight">
+            Finance, OpEx &amp; <span class="text-hu-lime">ROI Projection</span>
+          </h1>
+          <p class="text-hu-sage text-sm mt-1">
+            Salaries, Rent, Vehicle/Logistics, Advertising &amp; Marketing, and Others. (Placeholder data ready for updates)
+          </p>
+        </div>
+
+        <!-- Sub-Section Toggle Pills -->
+        <div class="inline-flex bg-hu-surface p-1 rounded-xl border border-hu-border self-start md:self-auto flex-wrap" id="finance-mode-bar">
+          <button data-mode="combined" onclick="setFinanceMode('combined')" class="fin-mode-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-hu-lime text-hu-bg transition-all">Combined</button>
+          <button data-mode="invested" onclick="setFinanceMode('invested')" class="fin-mode-btn px-3.5 py-2 rounded-lg text-xs font-bold text-hu-sage hover:text-hu-cream transition-all">Already Invested</button>
+          <button data-mode="planned" onclick="setFinanceMode('planned')" class="fin-mode-btn px-3.5 py-2 rounded-lg text-xs font-bold text-hu-sage hover:text-hu-cream transition-all">Need to Invest</button>
+        </div>
+      </div>
+
+      <!-- ROI & Payback Summary Panel -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="finance-roi-panel">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Period Switcher for Finance Breakdown -->
+      <div class="hu-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-hu-sage mr-1">Period:</span>
+          <button data-fp="daily" onclick="setFinancePeriod('daily')" class="ff-period-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-hu-surfaceLight text-hu-cream border border-hu-border hover:border-hu-lime">Daily</button>
+          <button data-fp="weekly" onclick="setFinancePeriod('weekly')" class="ff-period-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-hu-surfaceLight text-hu-cream border border-hu-border hover:border-hu-lime">Weekly</button>
+          <button data-fp="monthly" onclick="setFinancePeriod('monthly')" class="ff-period-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-hu-surfaceLight text-hu-cream border border-hu-border hover:border-hu-lime">Monthly</button>
+          <button data-fp="yearly" onclick="setFinancePeriod('yearly')" class="ff-period-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-hu-lime text-hu-bg border border-hu-lime">Yearly</button>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-hu-amber/20 text-hu-amber border border-hu-amber/35">Placeholder Data</span>
+          <div class="text-right">
+            <div class="text-[11px] text-hu-sage">Total Finance / OpEx</div>
+            <div id="finance-filtered-total" class="font-display font-extrabold text-xl text-hu-lime num">0 AED</div>
+          </div>
+        </div>
+      </div>
+      <!-- Expense Line-Item Breakdown, Pie Chart & Trade Cost Allocation -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+        <div class="xl:col-span-5 hu-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <h2 class="font-display font-bold text-lg text-hu-cream">Cost Head Pie Chart</h2>
+            <p class="text-xs text-hu-sage mb-3">Hover or click any slice for details</p>
+          </div>
+          <div id="finance-cost-pie" class="mb-4"></div>
+          <div id="finance-allocation-grid" class="space-y-2"></div>
+        </div>
+
+        <div class="xl:col-span-7 hu-card rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-display font-bold text-lg text-hu-cream">Expense Line Items</h2>
+            <span class="text-xs text-hu-sage">Click any row to drill down &rarr;</span>
+          </div>
+          <div id="finance-items-grid" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================== -->
+  <!-- LEVEL 3 SLIDE-OVER DRILL-DOWN DRAWER                     -->
+  <!-- ======================================================== -->
+  <div id="drill-backdrop" onclick="closeDrill()" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40"></div>
+  <aside id="drill-drawer" class="fixed top-0 right-0 h-full w-full max-w-lg bg-[#ffffff] border-l border-hu-lime/30 shadow-2xl z-50 flex flex-col">
+    <div class="p-5 sm:p-6 border-b border-hu-border flex items-start justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2 mb-1.5">
+          <span id="drill-tag" class="text-[11px] font-bold uppercase tracking-wider text-hu-lime">Drill-Down</span>
+          <span id="drill-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-hu-lime/20 text-hu-lime border border-hu-lime/30">Real Data</span>
+        </div>
+        <h3 id="drill-title" class="font-display font-extrabold text-2xl text-hu-cream">Details</h3>
+      </div>
+      <button onclick="closeDrill()" class="p-2 rounded-xl bg-hu-surface border border-hu-border text-hu-cream hover:border-hu-lime hover:text-hu-lime transition-colors" aria-label="Close Drawer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div id="drill-body" class="p-5 sm:p-6 flex-1 overflow-y-auto space-y-5">
+      <!-- Dynamically populated -->
+    </div>
+
+    <div class="p-4 border-t border-hu-border bg-hu-bg/80 flex items-center justify-between text-xs text-hu-sage">
+      <span>Press <kbd class="px-1.5 py-0.5 rounded bg-hu-surface border border-hu-border text-hu-cream">Esc</kbd> to close</span>
+      <button onclick="closeDrill()" class="px-4 py-2 rounded-xl bg-hu-lime text-hu-bg font-bold hover:bg-hu-limeHover transition-colors">Done</button>
+    </div>
+  </aside>
+
+  <!-- Footer Hint -->
+  <footer class="border-t border-hu-border py-3.5 px-4 text-center text-xs text-hu-sage">
+    Use <kbd class="px-1.5 py-0.5 rounded bg-hu-surface border border-hu-border text-hu-cream mx-0.5">&larr;</kbd> <kbd class="px-1.5 py-0.5 rounded bg-hu-surface border border-hu-border text-hu-cream mx-0.5">&rarr;</kbd> arrow keys to switch tabs &bull; Click any card or row to drill down
+  </footer>
+
+  <!-- ======================================================== -->
+  <!-- SINGLE EDITABLE DATA CONFIG & APPLICATION LOGIC          -->
+  <!-- ======================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * HU_DATA — SINGLE EDITABLE CONFIGURATION OBJECT
+     * =========================================================================
+     * - Sales (Current Stock): EXACT daily AED figures from
+     *   "HU SALES PLAN Chart Graph.pdf"
+     *   (Annual: 17,325,000 AED | Monthly: 1,443,750 AED |
+     *    Weekly: 360,938 AED | Daily: 51,562 AED)
+     * - Sales (Upcoming Stock), Purchase, and Finance:
+     *   Clearly labeled placeholder/dummy data ready for your team to update.
+     */
+    const HU_DATA = {
+      // Period multipliers anchored to the PDF's exact ratios
+      // Note: PDF reports 51,562/day -> 360,938/wk -> 1,443,750/mo -> 17,325,000/yr
+      periodMeta: {
+        daily:   { label: 'Daily',   factor: 1,       suffix: '/day' },
+        weekly:  { label: 'Weekly',  factor: 7,       suffix: '/week' },
+        monthly: { label: 'Monthly', factor: 28,      suffix: '/month' },
+        yearly:  { label: 'Yearly',  factor: 336,     suffix: '/year' }
+      },
+
+      products: [
+        'HU ACCESS', 'HU BABY', 'HU DRIVE', 'HU HOME', 'HU KITCHEN',
+        'HU POWER', 'HU SMART', 'HU STYLE', 'HU TOUR', 'HU VOLT'
+      ],
+
+      trades: [
+        { key: 'RD',    name: 'Regional Trade (RD)',  short: 'RD' },
+        { key: 'ET',    name: 'External Trade (ET)',  short: 'ET' },
+        { key: 'GT',    name: 'General Trade (GT)',   short: 'GT' },
+        { key: 'GT_SP', name: 'GT Sell & Pay',        short: 'GT S&P' },
+        { key: 'MT',    name: 'Modern Trade (MT)',    short: 'MT' },
+        { key: 'OT',    name: 'Online Trade (OT)',    short: 'OT' }
+      ],
+
+      // EXACT DAILY AED MATRIX — SALES: CURRENT STOCK (REAL PDF DATA)
+      salesCurrentDaily: {
+        RD:    { 'HU ACCESS': 5439, 'HU BABY': 20,  'HU DRIVE': 242, 'HU HOME': 974,  'HU KITCHEN': 422,  'HU POWER': 63,  'HU SMART': 33,    'HU STYLE': 171, 'HU TOUR': 776,  'HU VOLT': 323 },
+        ET:    { 'HU ACCESS': 776,  'HU BABY': 7,   'HU DRIVE': 99,  'HU HOME': 398,  'HU KITCHEN': 202,  'HU POWER': 45,  'HU SMART': 807,   'HU STYLE': 52,  'HU TOUR': 291,  'HU VOLT': 48 },
+        GT:    { 'HU ACCESS': 1776, 'HU BABY': 28,  'HU DRIVE': 236, 'HU HOME': 701,  'HU KITCHEN': 348,  'HU POWER': 264, 'HU SMART': 1379,  'HU STYLE': 593, 'HU TOUR': 2077, 'HU VOLT': 372 },
+        GT_SP: { 'HU ACCESS': 0,    'HU BABY': 0,   'HU DRIVE': 0,   'HU HOME': 7,    'HU KITCHEN': 0,    'HU POWER': 0,   'HU SMART': 0,     'HU STYLE': 0,   'HU TOUR': 0,    'HU VOLT': 0 },
+        MT:    { 'HU ACCESS': 9411, 'HU BABY': 42,  'HU DRIVE': 349, 'HU HOME': 1382, 'HU KITCHEN': 1296, 'HU POWER': 611, 'HU SMART': 10221, 'HU STYLE': 301, 'HU TOUR': 1261, 'HU VOLT': 1836 },
+        OT:    { 'HU ACCESS': 392,  'HU BABY': 186, 'HU DRIVE': 41,  'HU HOME': 288,  'HU KITCHEN': 830,  'HU POWER': 17,  'HU SMART': 365,   'HU STYLE': 183, 'HU TOUR': 184,  'HU VOLT': 121 }
+      },
+
+      // PLACEHOLDER RATIO FOR UPCOMING STOCKS (Relative to Current Stock)
+      // paid = Already Paid / Bill Generated | planned = To Pay / Planned
+      upcomingPaidRatio: 0.16,
+      upcomingPlannedRatio: 0.22,
+
+      // PLACEHOLDER COGS RATIO PER PRODUCT CATEGORY (~58% - 65% of Sales)
+      // bought = Already Bought ratio of COGS | planned = To Spend ratio of COGS
+      cogsRatioByProduct: {
+        'HU ACCESS': 0.59, 'HU BABY': 0.61, 'HU DRIVE': 0.63, 'HU HOME': 0.60, 'HU KITCHEN': 0.62,
+        'HU POWER': 0.64, 'HU SMART': 0.65, 'HU STYLE': 0.58, 'HU TOUR': 0.61, 'HU VOLT': 0.63
+      },
+      purchaseBoughtShare: 0.55, // 55% already bought, 45% to spend/planned
+
+      // PLACEHOLDER FINANCE & OPERATING EXPENSES (Yearly AED)
+      financeItems: [
+        { id: 'salaries',  name: 'Salaries & Payroll',       yearlyTotal: 1920000, invested: 960000, planned: 960000, desc: 'Sales, operations, warehouse, and leadership team.' },
+        { id: 'rent',      name: 'Office & Warehouse Rent',  yearlyTotal: 780000,  invested: 390000, planned: 390000, desc: 'Showroom, distribution hub, and storage leases.' },
+        { id: 'vehicle',   name: 'Vehicle & Logistics',      yearlyTotal: 540000,  invested: 240000, planned: 300000, desc: 'Fleet fuel, maintenance, deliveries, and 3PL.' },
+        { id: 'marketing', name: 'Advertising & Marketing',  yearlyTotal: 960000,  invested: 320000, planned: 640000, desc: 'Digital ads, trade promos, MT visibility & events.' },
+        { id: 'others',    name: 'Admin, Tech & Others',     yearlyTotal: 480000,  invested: 240000, planned: 240000, desc: 'ERP/software, utilities, insurance, legal & misc.' }
+      ]
+    };
+
+    // State Management
+    const state = {
+      activeTab: 0,
+      overviewPeriod: 'yearly',
+      sales: { mode: 'current', period: 'yearly', trade: 'ALL', product: 'ALL' },
+      purchase: { mode: 'combined', period: 'yearly', trade: 'ALL', product: 'ALL' },
+      finance: { mode: 'combined', period: 'yearly' }
+    };
+
+    // Currency Formatter (Clean AED formatting with tabular numbers)
+    function formatAED(val) {
+      const n = Math.round(val || 0);
+      return n.toLocaleString('en-US') + ' AED';
+    }
+
+    function formatPct(val) {
+      return (isFinite(val) ? val : 0).toFixed(1) + '%';
+    }
+
+    function getTradeName(key) {
+      const t = HU_DATA.trades.find(x => x.key === key);
+      return t ? t.name : key;
+    }
+
+    // Exact Daily Helper Functions
+    function getSalesCellDaily(tradeKey, prod, mode) {
+      const curr = (HU_DATA.salesCurrentDaily[tradeKey]?.[prod]) || 0;
+      const paid = curr * HU_DATA.upcomingPaidRatio;
+      const plan = curr * HU_DATA.upcomingPlannedRatio;
+      if (mode === 'current') return curr;
+      if (mode === 'upcoming') return paid + plan;
+      return curr + paid + plan;
+    }
+
+    function getPurchaseCellDaily(tradeKey, prod, mode) {
+      const totalSalesDaily = getSalesCellDaily(tradeKey, prod, 'combined');
+      const totalCogsDaily = totalSalesDaily * (HU_DATA.cogsRatioByProduct[prod] || 0.61);
+      const bought = totalCogsDaily * HU_DATA.purchaseBoughtShare;
+      const planned = totalCogsDaily * (1 - HU_DATA.purchaseBoughtShare);
+      if (mode === 'bought') return bought;
+      if (mode === 'planned') return planned;
+      return totalCogsDaily;
+    }
+
+    function sumSalesDaily(mode, tradeFilter = 'ALL', prodFilter = 'ALL') {
+      let total = 0;
+      HU_DATA.trades.forEach(t => {
+        if (tradeFilter !== 'ALL' && t.key !== tradeFilter) return;
+        HU_DATA.products.forEach(p => {
+          if (prodFilter !== 'ALL' && p !== prodFilter) return;
+          total += getSalesCellDaily(t.key, p, mode);
+        });
+      });
+      return total;
+    }
+
+    function sumPurchaseDaily(mode, tradeFilter = 'ALL', prodFilter = 'ALL') {
+      let total = 0;
+      HU_DATA.trades.forEach(t => {
+        if (tradeFilter !== 'ALL' && t.key !== tradeFilter) return;
+        HU_DATA.products.forEach(p => {
+          if (prodFilter !== 'ALL' && p !== prodFilter) return;
+          total += getPurchaseCellDaily(t.key, p, mode);
+        });
+      });
+      return total;
+    }
+
+    function sumFinanceYearly(mode) {
+      return HU_DATA.financeItems.reduce((acc, item) => {
+        if (mode === 'invested') return acc + item.invested;
+        if (mode === 'planned') return acc + item.planned;
+        return acc + item.yearlyTotal;
+      }, 0);
+    }
+
+    function scaleFromDaily(dailyVal, period) {
+      return dailyVal * HU_DATA.periodMeta[period].factor;
+    }
+
+    function scaleFromYearly(yearlyVal, period) {
+      const daily = yearlyVal / 336;
+      return daily * HU_DATA.periodMeta[period].factor;
+    }
+
+    // =========================================================================
+    // INTERACTIVE SVG CHART HELPERS (DONUT/PIE, BAR GRAPH, MONTHLY TREND)
+    // =========================================================================
+    const CHART_PALETTE = ['#8dc851', '#f0b44c', '#34d399', '#e87a6b', '#60a5fa', '#a78bfa', '#fbbf24', '#2dd4bf', '#f472b6', '#14532d'];
+
+    function showChartTooltip(evt, title, valText, subText) {
+      const tt = document.getElementById('chart-tooltip');
+      document.getElementById('tt-title').textContent = title;
+      document.getElementById('tt-val').textContent = valText;
+      document.getElementById('tt-sub').textContent = subText || '';
+      tt.style.left = `${evt.clientX}px`;
+      tt.style.top = `${evt.clientY}px`;
+      tt.style.opacity = '1';
+    }
+
+    function hideChartTooltip() {
+      document.getElementById('chart-tooltip').style.opacity = '0';
+    }
+
+    function polarToCartesian(cx, cy, r, angleDeg) {
+      const rad = ((angleDeg - 90) * Math.PI) / 180;
+      return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+    }
+
+    function describeArc(cx, cy, rOuter, rInner, startAngle, endAngle) {
+      const sweep = Math.min(endAngle - startAngle, 359.999);
+      const p1 = polarToCartesian(cx, cy, rOuter, startAngle);
+      const p2 = polarToCartesian(cx, cy, rOuter, startAngle + sweep);
+      const largeArc = sweep > 180 ? 1 : 0;
+      if (rInner <= 0) {
+        return `M ${cx} ${cy} L ${p1.x} ${p1.y} A ${rOuter} ${rOuter} 0 ${largeArc} 1 ${p2.x} ${p2.y} Z`;
+      }
+      const p3 = polarToCartesian(cx, cy, rInner, startAngle + sweep);
+      const p4 = polarToCartesian(cx, cy, rInner, startAngle);
+      return `M ${p1.x} ${p1.y} A ${rOuter} ${rOuter} 0 ${largeArc} 1 ${p2.x} ${p2.y} L ${p3.x} ${p3.y} A ${rInner} ${rInner} 0 ${largeArc} 0 ${p4.x} ${p4.y} Z`;
+    }
+
+    function renderDonutChart(containerId, slices, centerLabel, centerValue, onSliceClick) {
+      const total = slices.reduce((s, x) => s + Math.max(0, x.value), 0) || 1;
+      let angle = 0;
+      const paths = slices.map((s, idx) => {
+        const val = Math.max(0, s.value);
+        const sweep = (val / total) * 360;
+        const color = s.color || CHART_PALETTE[idx % CHART_PALETTE.length];
+        const d = describeArc(90, 90, 78, 48, angle, angle + sweep);
+        const start = angle;
+        angle += sweep;
+        const pct = (val / total) * 100;
+        return `<path d="${d}" fill="${color}" stroke="#ffffff" stroke-width="2" class="chart-slice" data-idx="${idx}"
+          onmousemove="showChartTooltip(event, '${s.label.replace(/'/g, "\\'")}', '${formatAED(val)}', '${formatPct(pct)} share')"
+          onmouseleave="hideChartTooltip()"
+          onclick="window.__donutHandlers['${containerId}'] && window.__donutHandlers['${containerId}'](${idx})" />`;
+      }).join('');
+
+      window.__donutHandlers = window.__donutHandlers || {};
+      window.__donutHandlers[containerId] = (idx) => {
+        if (onSliceClick && slices[idx]) onSliceClick(slices[idx]);
+      };
+
+      const legend = slices.slice(0, 6).map((s, idx) => {
+        const color = s.color || CHART_PALETTE[idx % CHART_PALETTE.length];
+        const pct = (Math.max(0, s.value) / total) * 100;
+        return `
+          <button onclick="window.__donutHandlers['${containerId}'](${idx})" class="flex items-center justify-between gap-2 w-full text-left px-2 py-1 rounded-lg hover:bg-hu-bg/60 transition-colors text-xs">
+            <span class="flex items-center gap-2 truncate text-hu-cream">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${color}"></span>
+              <span class="truncate">${s.label}</span>
+            </span>
+            <span class="num font-bold text-hu-sage shrink-0">${formatPct(pct)}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById(containerId).innerHTML = `
+        <div class="flex flex-col sm:flex-row items-center gap-4 w-full">
+          <div class="relative w-44 h-44 shrink-0">
+            <svg viewBox="0 0 180 180" class="w-full h-full">${paths}</svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center px-4">
+              <span class="text-[10px] uppercase tracking-wider text-hu-sage">${centerLabel}</span>
+              <span class="font-display font-extrabold text-xs text-hu-cream num leading-tight mt-0.5">${centerValue}</span>
+            </div>
+          </div>
+          <div class="flex-1 w-full space-y-1">${legend}</div>
+        </div>
+      `;
+    }
+
+    function renderBarGraph(containerId, items, valueKey, compareKey, onItemClick) {
+      const maxVal = Math.max(...items.map(i => Math.max(i[valueKey] || 0, compareKey ? (i[compareKey] || 0) : 0)), 1);
+      window.__barHandlers = window.__barHandlers || {};
+      window.__barHandlers[containerId] = (idx) => {
+        if (onItemClick && items[idx]) onItemClick(items[idx]);
+      };
+
+      const bars = items.map((it, idx) => {
+        const v = it[valueKey] || 0;
+        const h1 = Math.max(4, (v / maxVal) * 125);
+        const c = compareKey ? (it[compareKey] || 0) : 0;
+        const h2 = compareKey ? Math.max(4, (c / maxVal) * 125) : 0;
+        return `
+          <g class="chart-slice" onclick="window.__barHandlers['${containerId}'](${idx})"
+             onmousemove="showChartTooltip(event, '${it.label.replace(/'/g, "\\'")}', '${formatAED(v)}', '${compareKey ? 'Sales: ' + formatAED(c) : 'Click to drill down'}')"
+             onmouseleave="hideChartTooltip()">
+            <rect x="${idx * 68 + 10}" y="${140 - h1}" width="${compareKey ? 22 : 42}" height="${h1}" rx="4" fill="#8dc851" />
+            ${compareKey ? `<rect x="${idx * 68 + 34}" y="${140 - h2}" width="20" height="${h2}" rx="4" fill="#f0b44c" />` : ''}
+            <text x="${idx * 68 + 31}" y="156" text-anchor="middle" fill="#526b5e" font-size="9" font-weight="600">${it.short || it.label.replace('HU ', '')}</text>
+          </g>
+        `;
+      }).join('');
+
+      document.getElementById(containerId).innerHTML = `
+        <div class="w-full overflow-x-auto pb-1">
+          <svg viewBox="0 0 ${items.length * 68 + 12} 166" class="w-full min-w-[540px] h-40">
+            <line x1="0" y1="140" x2="${items.length * 68 + 12}" y2="140" stroke="#dbe7d2" stroke-width="1.5" />
+            ${bars}
+          </svg>
+        </div>
+      `;
+    }
+
+    function renderMonthlyTrendGraph(containerId, monthlySales, monthlyOutflows) {
+      const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      const weights = [0.88, 0.90, 0.95, 0.96, 1.00, 1.02, 1.01, 1.04, 1.05, 1.08, 1.06, 1.04];
+      const norm = weights.reduce((a, b) => a + b, 0) / 12;
+      const vals = weights.map(w => (monthlySales - monthlyOutflows) * w / norm);
+      const max = Math.max(...vals.map(Math.abs), 1);
+      const best = vals.indexOf(Math.max(...vals));
+      const short = v => (v < 0 ? '−' : '') + Math.round(Math.abs(v) / 1000) + 'K';
+      document.getElementById(containerId).innerHTML = `
+        <p class="hint" style="margin-bottom:12px">${vals[best] >= 0 ? 'Best month' : 'Smallest loss'}: <b>${months[best]}</b>, ${formatAED(vals[best])}</p>
+        <div style="display:flex;gap:6px;align-items:flex-end;min-width:560px;height:210px">${vals.map((v, i) => `
+          <div style="flex:1;text-align:center;font-size:12px;font-weight:700" title="${months[i]}: ${formatAED(v)}">
+            <div>${short(v)}</div>
+            <div style="height:${Math.round(Math.abs(v) / max * 150)}px;border-radius:8px 8px 0 0;background:${v < 0 ? '#e0362c' : i === best ? '#06301f' : '#8dc851'}"></div>
+            <div style="margin-top:4px">${months[i]}</div>
+          </div>`).join('')}
+        </div>`;
+    }
+
+    // =========================================================================
+    // TAB 1: OVERVIEW (BALANCE SHEET, FUNNEL, PIE & TREND GRAPH)
+    // =========================================================================
+    function updateTabIndicator() {
+      const btn = document.querySelector(`.tab-btn[data-tab="${state.activeTab}"]`);
+      const ind = document.getElementById('tab-indicator');
+      if (!btn || !ind) return;
+      ind.style.width = `${btn.offsetWidth}px`;
+      ind.style.transform = `translateX(${btn.offsetLeft - 4}px)`;
+    }
+
+    function switchTab(idx) {
+      state.activeTab = idx;
+      closeDrill();
+
+      document.querySelectorAll('.tab-btn').forEach((b, i) => {
+        if (i === idx) {
+          b.classList.remove('text-hu-cream', 'hover:text-hu-lime');
+          b.classList.add('text-hu-bg');
+        } else {
+          b.classList.remove('text-hu-bg');
+          b.classList.add('text-hu-cream', 'hover:text-hu-lime');
+        }
+      });
+
+      document.querySelectorAll('.tab-panel').forEach((p, i) => {
+        p.classList.toggle('active', i === idx);
+      });
+
+      updateTabIndicator();
+      if (idx === 0) renderOverview();
+      if (idx === 1) renderSales();
+      if (idx === 2) renderPurchase();
+      if (idx === 3) renderFinance();
+    }
+
+    // =========================================================================
+    // TAB 1: OVERVIEW (BALANCE SHEET & P&L)
+    // =========================================================================
+    function setOverviewPeriod(period) {
+      state.overviewPeriod = period;
+      document.querySelectorAll('.ov-period-btn').forEach(btn => {
+        const active = btn.dataset.period === period;
+        btn.className = active
+          ? 'ov-period-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-hu-lime text-hu-bg transition-all'
+          : 'ov-period-btn px-3 py-1.5 rounded-lg text-xs font-bold text-hu-sage hover:text-hu-cream transition-all';
+      });
+      renderOverview();
+    }
+
+    function renderOverview() {
+      const p = state.overviewPeriod;
+      const label = HU_DATA.periodMeta[p].label;
+      document.getElementById('bridge-period-label').textContent = `${label} View (2027)`;
+
+      const currSales = scaleFromDaily(sumSalesDaily('current'), p);
+      const upSales = scaleFromDaily(sumSalesDaily('upcoming'), p);
+      const totalSales = currSales + upSales;
+
+      const purBought = scaleFromDaily(sumPurchaseDaily('bought'), p);
+      const purPlan = scaleFromDaily(sumPurchaseDaily('planned'), p);
+      const totalCogs = purBought + purPlan;
+
+      const finInv = scaleFromYearly(sumFinanceYearly('invested'), p);
+      const finPlan = scaleFromYearly(sumFinanceYearly('planned'), p);
+      const totalOpex = finInv + finPlan;
+
+      const totalExpenses = totalCogs + totalOpex;
+      const grossProfit = totalSales - totalCogs;
+      const grossMargin = totalSales > 0 ? (grossProfit / totalSales) * 100 : 0;
+      const netProfit = grossProfit - totalOpex;
+      const netMargin = totalSales > 0 ? (netProfit / totalSales) * 100 : 0;
+      const roiPct = totalExpenses > 0 ? (netProfit / totalExpenses) * 100 : 0;
+
+      // KPI Strip
+      document.getElementById('overview-kpis').innerHTML = `
+        <div class="hu-card rounded-2xl p-4">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-hu-sage">Total Sales (${label})</div>
+          <div class="font-display font-extrabold text-xl text-hu-lime num mt-1">${formatAED(totalSales)}</div>
+          <div class="text-[11px] text-hu-sage mt-1">Current + Upcoming</div>
+        </div>
+        <div class="hu-card rounded-2xl p-4">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-hu-sage">Total Outflows</div>
+          <div class="font-display font-extrabold text-xl text-hu-amber num mt-1">${formatAED(totalExpenses)}</div>
+          <div class="text-[11px] text-hu-sage mt-1">COGS + OpEx</div>
+        </div>
+        <div class="hu-card rounded-2xl p-4">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-hu-sage">Gross Profit</div>
+          <div class="font-display font-extrabold text-xl text-hu-cream num mt-1">${formatAED(grossProfit)}</div>
+          <div class="text-[11px] text-hu-lime font-bold mt-1">${formatPct(grossMargin)} Margin</div>
+        </div>
+        <div class="hu-card rounded-2xl p-4">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-hu-sage">Net Profit</div>
+          <div class="font-display font-extrabold text-xl text-hu-lime num mt-1">${formatAED(netProfit)}</div>
+          <div class="text-[11px] text-hu-lime font-bold mt-1">${formatPct(netMargin)} Margin</div>
+        </div>
+        <div class="hu-card rounded-2xl p-4 border-hu-lime/35">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-hu-sage">Projected ROI</div>
+          <div class="font-display font-extrabold text-2xl text-hu-lime num mt-1">${formatPct(roiPct)}</div>
+          <div class="text-[11px] text-hu-sage mt-1">Return on Outflows</div>
+        </div>
+      `;
+
+      // Interactive Revenue-to-Profit Funnel
+      const funnelSteps = [
+        { label: 'Total Projected Sales', val: totalSales, color: '#8dc851', note: 'Current + Upcoming Stock', tab: 1 },
+        { label: 'Current Stock Sales (PDF)', val: currSales, color: '#34d399', note: 'Anchor inventory baseline', tab: 1 },
+        { label: 'Gross Profit (After COGS)', val: grossProfit, color: '#f0b44c', note: `${formatPct(grossMargin)} gross margin`, tab: 2 },
+        { label: 'Net Profit (After OpEx)', val: netProfit, color: '#8dc851', note: `${formatPct(netMargin)} net margin`, tab: 3 }
+      ];
+      window.__funnelSteps = funnelSteps;
+      document.getElementById('overview-funnel').innerHTML = funnelSteps.map((st, idx) => {
+        const w = Math.max(28, (st.val / (totalSales || 1)) * 100);
+        const conv = totalSales > 0 ? (st.val / totalSales) * 100 : 0;
+        return `
+          <div onclick="switchTab(window.__funnelSteps[${idx}].tab)" class="funnel-step rounded-xl bg-hu-bg/75 border border-hu-border p-3">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="font-bold text-hu-cream">${idx + 1}. ${st.label} <span class="text-hu-sage font-normal ml-1">(${st.note})</span></span>
+              <span class="font-display font-extrabold text-hu-lime num">${formatAED(st.val)} <span class="text-[11px] text-hu-sage font-semibold">(${formatPct(conv)})</span></span>
+            </div>
+            <div class="h-3 rounded-full bg-hu-surface overflow-hidden">
+              <div class="bar-fill h-full rounded-full" style="width:${w.toFixed(1)}%; background:${st.color}"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Outflow & Capital Pie/Donut
+      const donutSlices = [
+        { label: 'Purchase COGS', value: totalCogs, color: '#f0b44c' },
+        ...HU_DATA.financeItems.map((it, idx) => ({
+          label: it.name.split(' ')[0],
+          value: scaleFromYearly(it.yearlyTotal, p),
+          color: CHART_PALETTE[idx + 2]
+        }))
+      ];
+      renderDonutChart('overview-donut', donutSlices, 'Outflows', formatAED(totalExpenses), (sl) => {
+        if (sl.label === 'Purchase COGS') switchTab(2);
+        else switchTab(3);
+      });
+
+      // 2027 Monthly Trajectory Graph
+      const moSales = scaleFromDaily(sumSalesDaily('combined'), 'monthly');
+      const moOut = scaleFromDaily(sumPurchaseDaily('combined'), 'monthly') + scaleFromYearly(sumFinanceYearly('combined'), 'monthly');
+      renderMonthlyTrendGraph('overview-trend-chart', moSales, moOut);
+
+      // Top 4 current stock categories preview for accordion
+      const topProds = HU_DATA.products
+        .map(prod => ({ prod, val: scaleFromDaily(sumSalesDaily('current', 'ALL', prod), p) }))
+        .sort((a, b) => b.val - a.val)
+        .slice(0, 4);
+
+      // Inflows Balance Sheet Accordions
+      document.getElementById('bs-inflows').innerHTML = `
+        <div class="accordion-item rounded-xl bg-hu-bg/60 border border-hu-border overflow-hidden">
+          <button onclick="this.parentElement.classList.toggle('open')" class="w-full p-4 flex items-center justify-between text-left hover:bg-hu-surfaceLight/40 transition-colors">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-semibold text-sm text-hu-cream">Current Stock Sales</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-hu-lime/20 text-hu-lime">PDF Data</span>
+              </div>
+              <div class="text-xs text-hu-sage mt-0.5">${formatPct((currSales / totalSales) * 100)} of total inflows</div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-display font-bold text-base text-hu-lime num">${formatAED(currSales)}</span>
+              <svg class="accordion-chevron w-4 h-4 text-hu-sage" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </div>
+          </button>
+          <div class="accordion-body">
+            <div class="px-4 pb-4 pt-2 border-t border-hu-border/60 space-y-2 text-xs">
+              ${topProds.map(tp => `<div class="flex justify-between"><span class="text-hu-sage">${tp.prod}</span><span class="num font-semibold text-hu-cream">${formatAED(tp.val)}</span></div>`).join('')}
+              <button onclick="switchTab(1)" class="mt-2 text-hu-lime font-bold hover:underline">View full 10-category matrix in Sales &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item rounded-xl bg-hu-bg/60 border border-hu-border overflow-hidden">
+          <button onclick="this.parentElement.classList.toggle('open')" class="w-full p-4 flex items-center justify-between text-left hover:bg-hu-surfaceLight/40 transition-colors">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-semibold text-sm text-hu-cream">Upcoming Stock Sales</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-hu-amber/20 text-hu-amber">Placeholder</span>
+              </div>
+              <div class="text-xs text-hu-sage mt-0.5">${formatPct((upSales / totalSales) * 100)} of total inflows</div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-display font-bold text-base text-hu-cream num">${formatAED(upSales)}</span>
+              <svg class="accordion-chevron w-4 h-4 text-hu-sage" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </div>
+          </button>
+          <div class="accordion-body">
+            <div class="px-4 pb-4 pt-2 border-t border-hu-border/60 space-y-2 text-xs">
+              <div class="flex justify-between"><span class="text-hu-sage">Already Paid / Bill Generated</span><span class="num font-semibold text-hu-cream">${formatAED(scaleFromDaily(sumSalesDaily('current') * HU_DATA.upcomingPaidRatio, p))}</span></div>
+              <div class="flex justify-between"><span class="text-hu-sage">To Pay / Planned to Buy</span><span class="num font-semibold text-hu-cream">${formatAED(scaleFromDaily(sumSalesDaily('current') * HU_DATA.upcomingPlannedRatio, p))}</span></div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Outflows Balance Sheet Accordions
+      document.getElementById('bs-outflows').innerHTML = `
+        <div class="accordion-item rounded-xl bg-hu-bg/60 border border-hu-border overflow-hidden">
+          <button onclick="this.parentElement.classList.toggle('open')" class="w-full p-4 flex items-center justify-between text-left hover:bg-hu-surfaceLight/40 transition-colors">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-semibold text-sm text-hu-cream">Purchase of Goods (COGS)</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-hu-amber/20 text-hu-amber">Placeholder</span>
+              </div>
+              <div class="text-xs text-hu-sage mt-0.5">${formatPct((totalCogs / totalSales) * 100)} of total sales</div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-display font-bold text-base text-hu-amber num">${formatAED(totalCogs)}</span>
+              <svg class="accordion-chevron w-4 h-4 text-hu-sage" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </div>
+          </button>
+          <div class="accordion-body">
+            <div class="px-4 pb-4 pt-2 border-t border-hu-border/60 space-y-2 text-xs">
+              <div class="flex justify-between"><span class="text-hu-sage">Already Bought Expenses</span><span class="num font-semibold text-hu-cream">${formatAED(purBought)}</span></div>
+              <div class="flex justify-between"><span class="text-hu-sage">To Spend / Planned Purchases</span><span class="num font-semibold text-hu-cream">${formatAED(purPlan)}</span></div>
+              <button onclick="switchTab(2)" class="mt-2 text-hu-lime font-bold hover:underline">Open Purchase Matrix &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item rounded-xl bg-hu-bg/60 border border-hu-border overflow-hidden">
+          <button onclick="this.parentElement.classList.toggle('open')" class="w-full p-4 flex items-center justify-between text-left hover:bg-hu-surfaceLight/40 transition-colors">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-semibold text-sm text-hu-cream">Operating Expenses (Finance)</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-hu-amber/20 text-hu-amber">Placeholder</span>
+              </div>
+              <div class="text-xs text-hu-sage mt-0.5">Salaries, Rent, Vehicle, Marketing &amp; Others</div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-display font-bold text-base text-hu-coral num">${formatAED(totalOpex)}</span>
+              <svg class="accordion-chevron w-4 h-4 text-hu-sage" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </div>
+          </button>
+          <div class="accordion-body">
+            <div class="px-4 pb-4 pt-2 border-t border-hu-border/60 space-y-2 text-xs">
+              ${HU_DATA.financeItems.map(item => `
+                <div class="flex justify-between">
+                  <span class="text-hu-sage">${item.name}</span>
+                  <span class="num font-semibold text-hu-cream">${formatAED(scaleFromYearly(item.yearlyTotal, p))}</span>
+                </div>
+              `).join('')}
+              <button onclick="switchTab(3)" class="mt-2 text-hu-lime font-bold hover:underline">Open Finance &amp; ROI View &rarr;</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('ov-net-margin-summary').textContent = formatPct(netMargin);
+      document.getElementById('profit-formulas-grid').innerHTML = `
+        <div class="p-3.5 rounded-xl bg-hu-bg/60 border border-hu-border">
+          <div class="text-hu-lime font-bold mb-1">Gross Profit Formula</div>
+          <div class="text-hu-sage">Sales &minus; Purchase COGS</div>
+          <div class="font-display font-bold text-base text-hu-cream num mt-1">${formatAED(grossProfit)} (${formatPct(grossMargin)})</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-hu-bg/60 border border-hu-border">
+          <div class="text-hu-lime font-bold mb-1">Net Profit Formula</div>
+          <div class="text-hu-sage">Gross Profit &minus; Finance OpEx</div>
+          <div class="font-display font-bold text-base text-hu-cream num mt-1">${formatAED(netProfit)} (${formatPct(netMargin)})</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-hu-bg/60 border border-hu-border">
+          <div class="text-hu-lime font-bold mb-1">Projected ROI Formula</div>
+          <div class="text-hu-sage">(Net Profit &divide; Total Outflows) &times; 100</div>
+          <div class="font-display font-bold text-base text-hu-lime num mt-1">${formatPct(roiPct)} Return</div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // TAB 2: SALES (3-WAY FILTERABLE MATRIX)
+    // =========================================================================
+    function setSalesMode(mode) {
+      state.sales.mode = mode;
+      document.querySelectorAll('.sales-mode-btn').forEach(btn => {
+        const active = btn.dataset.mode === mode;
+        btn.className = active
+          ? 'sales-mode-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-hu-lime text-hu-bg transition-all'
+          : 'sales-mode-btn px-3.5 py-2 rounded-lg text-xs font-bold text-hu-sage hover:text-hu-cream transition-all';
+      });
+      renderSales();
+    }
+
+    function setSalesFilter(type, value) {
+      state.sales[type] = value;
+      if (type === 'period') {
+        document.querySelectorAll('.sf-period-btn').forEach(btn => {
+          const active = btn.dataset.sp === value;
+          btn.className = active
+            ? 'sf-period-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-hu-lime text-hu-bg border border-hu-lime'
+            : 'sf-period-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-hu-surfaceLight text-hu-cream border border-hu-border hover:border-hu-lime';
+        });
+      }
+      renderSales();
+    }
+
+    function renderSales() {
+      const { mode, period, trade, product } = state.sales;
+
+      // Update Data Badge
+      const badge = document.getElementById('sales-data-badge');
+      if (mode === 'current') {
+        badge.textContent = 'Real Data (PDF)';
+        badge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-hu-lime/20 text-hu-lime border border-hu-lime/35';
+      } else if (mode === 'upcoming') {
+        badge.textContent = 'Placeholder Data';
+        badge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-hu-amber/20 text-hu-amber border border-hu-amber/35';
+      } else {
+        badge.textContent = 'PDF + Placeholder';
+        badge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-hu-surfaceLight text-hu-cream border border-hu-lime/30';
+      }
+
+      // Render Trade Filter Pills
+      document.getElementById('sales-trade-pills').innerHTML = [
+        { key: 'ALL', short: 'All Trades' },
+        ...HU_DATA.trades
+      ].map(t => `
+        <button onclick="setSalesFilter('trade', '${t.key}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-all border ${trade === t.key ? 'bg-hu-lime text-hu-bg border-hu-lime' : 'bg-hu-bg/60 text-hu-cream border-hu-border hover:border-hu-lime'}">
+          ${t.short}
+        </button>
+      `).join('');
+
+      // Render Product Filter Pills
+      document.getElementById('sales-prod-pills').innerHTML = [
+        'ALL', ...HU_DATA.products
+      ].map(pr => `
+        <button onclick="setSalesFilter('product', '${pr}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-all border ${product === pr ? 'bg-hu-lime text-hu-bg border-hu-lime' : 'bg-hu-bg/60 text-hu-cream border-hu-border hover:border-hu-lime'}">
+          ${pr === 'ALL' ? 'All Products' : pr}
+        </button>
+      `).join('');
+
+      const filteredTotal = scaleFromDaily(sumSalesDaily(mode, trade, product), period);
+      document.getElementById('sales-filtered-total').textContent = formatAED(filteredTotal);
+
+      // Upcoming Sub-Breakdown
+      const upSplit = document.getElementById('sales-upcoming-split');
+      if (mode === 'upcoming' || mode === 'combined') {
+        upSplit.classList.remove('hidden');
+        const currBase = sumSalesDaily('current', trade, product);
+        document.getElementById('sales-upcoming-paid-val').textContent = formatAED(scaleFromDaily(currBase * HU_DATA.upcomingPaidRatio, period));
+        document.getElementById('sales-upcoming-plan-val').textContent = formatAED(scaleFromDaily(currBase * HU_DATA.upcomingPlannedRatio, period));
+      } else {
+        upSplit.classList.add('hidden');
+      }
+
+      // Product Category Grid Data
+      const prodRows = HU_DATA.products
+        .filter(pr => product === 'ALL' || pr === product)
+        .map(pr => ({
+          name: pr,
+          val: scaleFromDaily(sumSalesDaily(mode, trade, pr), period)
+        }))
+        .sort((a, b) => b.val - a.val);
+
+      const maxProd = Math.max(...prodRows.map(r => r.val), 1);
+
+      // Trade Channel Pie + Compact Cards
+      const tradeRows = HU_DATA.trades
+        .filter(t => trade === 'ALL' || t.key === trade)
+        .map(t => ({
+          key: t.key,
+          name: t.name,
+          short: t.short,
+          val: scaleFromDaily(sumSalesDaily(mode, t.key, product), period)
+        }))
+        .sort((a, b) => b.val - a.val);
+
+      renderDonutChart(
+        'sales-trade-pie',
+        tradeRows.map((r, i) => ({ label: r.short, value: r.val, color: CHART_PALETTE[i % CHART_PALETTE.length], key: r.key })),
+        'Trade',
+        formatAED(filteredTotal),
+        (sl) => openTradeDrill(sl.key, 'sales', mode)
+      );
+
+      // Product Category Bar Graph + Compact Cards
+      renderBarGraph(
+        'sales-product-bar-graph',
+        prodRows.map(r => ({ label: r.name, val: r.val })),
+        'val',
+        null,
+        (it) => openProductDrill(it.label, 'sales', mode)
+      );
+
+      document.getElementById('sales-product-grid').innerHTML = prodRows.map(r => {
+        const share = filteredTotal > 0 ? (r.val / filteredTotal) * 100 : 0;
+        const barW = (r.val / maxProd) * 100;
+        return `
+          <div onclick="openProductDrill('${r.name}', 'sales', '${mode}')" class="p-3 rounded-xl bg-hu-bg/60 border border-hu-border hover:border-hu-lime cursor-pointer transition-all group">
+            <div class="flex items-center justify-between text-xs sm:text-sm mb-1.5">
+              <span class="font-bold text-hu-cream group-hover:text-hu-lime transition-colors">${r.name}</span>
+              <div class="flex items-center gap-3">
+                <span class="text-xs text-hu-sage num">${formatPct(share)}</span>
+                <span class="font-display font-bold text-hu-lime num">${formatAED(r.val)}</span>
+              </div>
+            </div>
+            <div class="h-2 rounded-full bg-hu-surface overflow-hidden">
+              <div class="bar-fill h-full bg-hu-lime rounded-full" style="width: ${barW.toFixed(1)}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Trade Channel Grid (reuse already computed tradeRows)
+      const maxTrade = Math.max(...tradeRows.map(r => r.val), 1);
+
+      document.getElementById('sales-trade-grid').innerHTML = tradeRows.map(r => {
+        const share = filteredTotal > 0 ? (r.val / filteredTotal) * 100 : 0;
+        const barW = (r.val / maxTrade) * 100;
+        return `
+          <div onclick="openTradeDrill('${r.key}', 'sales', '${mode}')" class="p-3 rounded-xl bg-hu-bg/60 border border-hu-border hover:border-hu-lime cursor-pointer transition-all group">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="font-bold text-hu-cream group-hover:text-hu-lime transition-colors">${r.name}</span>
+              <span class="font-display font-bold text-hu-lime num">${formatAED(r.val)}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="flex-1 h-2 rounded-full bg-hu-surface overflow-hidden">
+                <div class="bar-fill h-full bg-hu-lime/80 rounded-full" style="width: ${barW.toFixed(1)}%"></div>
+              </div>
+              <span class="text-[11px] text-hu-sage num w-10 text-right">${formatPct(share)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // TAB 3: PURCHASE (3-WAY FILTERABLE MATRIX)
+    // =========================================================================
+    function setPurchaseMode(mode) {
+      state.purchase.mode = mode;
+      document.querySelectorAll('.pur-mode-btn').forEach(btn => {
+        const active = btn.dataset.mode === mode;
+        btn.className = active
+          ? 'pur-mode-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-hu-lime text-hu-bg transition-all'
+          : 'pur-mode-btn px-3.5 py-2 rounded-lg text-xs font-bold text-hu-sage hover:text-hu-cream transition-all';
+      });
+      renderPurchase();
+    }
+
+    function setPurchaseFilter(type, value) {
+      state.purchase[type] = value;
+      if (type === 'period') {
+        document.querySelectorAll('.pf-period-btn').forEach(btn => {
+          const active = btn.dataset.pp === value;
+          btn.className = active
+            ? 'pf-period-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-hu-lime text-hu-bg border border-hu-lime'
+            : 'pf-period-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-hu-surfaceLight text-hu-cream border border-hu-border hover:border-hu-lime';
+        });
+      }
+      renderPurchase();
+    }
+
+    function renderPurchase() {
+      const { mode, period, trade, product } = state.purchase;
+
+      document.getElementById('purchase-trade-pills').innerHTML = [
+        { key: 'ALL', short: 'All Trades' }, ...HU_DATA.trades
+      ].map(t => `
+        <button onclick="setPurchaseFilter('trade', '${t.key}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-all border ${trade === t.key ? 'bg-hu-lime text-hu-bg border-hu-lime' : 'bg-hu-bg/60 text-hu-cream border-hu-border hover:border-hu-lime'}">
+          ${t.short}
+        </button>
+      `).join('');
+
+      document.getElementById('purchase-prod-pills').innerHTML = [
+        'ALL', ...HU_DATA.products
+      ].map(pr => `
+        <button onclick="setPurchaseFilter('product', '${pr}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-all border ${product === pr ? 'bg-hu-lime text-hu-bg border-hu-lime' : 'bg-hu-bg/60 text-hu-cream border-hu-border hover:border-hu-lime'}">
+          ${pr === 'ALL' ? 'All Products' : pr}
+        </button>
+      `).join('');
+
+      const total = scaleFromDaily(sumPurchaseDaily(mode, trade, product), period);
+      document.getElementById('purchase-filtered-total').textContent = formatAED(total);
+
+      const prodRows = HU_DATA.products
+        .filter(pr => product === 'ALL' || pr === product)
+        .map(pr => {
+          const cost = scaleFromDaily(sumPurchaseDaily(mode, trade, pr), period);
+          const sales = scaleFromDaily(sumSalesDaily('combined', trade, pr), period);
+          const ratio = sales > 0 ? (cost / sales) * 100 : 0;
+          return { name: pr, cost, sales, ratio };
+        })
+        .sort((a, b) => b.cost - a.cost);
+
+      const maxCost = Math.max(...prodRows.map(r => r.cost), 1);
+
+      // Bought vs. Planned Donut + Trade Cards
+      const boughtTotal = scaleFromDaily(sumPurchaseDaily('bought', trade, product), period);
+      const plannedTotal = scaleFromDaily(sumPurchaseDaily('planned', trade, product), period);
+      renderDonutChart(
+        'purchase-split-donut',
+        [
+          { label: 'Already Bought', value: boughtTotal, color: '#8dc851', mode: 'bought' },
+          { label: 'To Spend / Planned', value: plannedTotal, color: '#f0b44c', mode: 'planned' }
+        ],
+        'COGS',
+        formatAED(total),
+        (sl) => setPurchaseMode(sl.mode)
+      );
+
+      // Sales vs. Purchase Comparison Bar Graph
+      renderBarGraph(
+        'purchase-compare-graph',
+        prodRows.map(r => ({ label: r.name, cost: r.cost, sales: r.sales })),
+        'cost',
+        'sales',
+        (it) => openProductDrill(it.label, 'purchase', mode)
+      );
+
+      document.getElementById('purchase-product-grid').innerHTML = prodRows.map(r => {
+        const barW = (r.cost / maxCost) * 100;
+        return `
+          <div onclick="openProductDrill('${r.name}', 'purchase', '${mode}')" class="p-3 rounded-xl bg-hu-bg/60 border border-hu-border hover:border-hu-amber cursor-pointer transition-all group">
+            <div class="flex items-center justify-between text-xs sm:text-sm mb-1.5">
+              <div>
+                <span class="font-bold text-hu-cream group-hover:text-hu-amber transition-colors">${r.name}</span>
+                <span class="ml-2 text-[11px] text-hu-sage">COGS ~${r.ratio.toFixed(0)}%</span>
+              </div>
+              <span class="font-display font-bold text-hu-amber num">${formatAED(r.cost)}</span>
+            </div>
+            <div class="h-2 rounded-full bg-hu-surface overflow-hidden">
+              <div class="bar-fill h-full bg-hu-amber rounded-full" style="width: ${barW.toFixed(1)}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const tradeRows = HU_DATA.trades
+        .filter(t => trade === 'ALL' || t.key === trade)
+        .map(t => ({
+          key: t.key,
+          name: t.name,
+          val: scaleFromDaily(sumPurchaseDaily(mode, t.key, product), period)
+        }))
+        .sort((a, b) => b.val - a.val);
+
+      const maxT = Math.max(...tradeRows.map(r => r.val), 1);
+
+      document.getElementById('purchase-trade-grid').innerHTML = tradeRows.map(r => {
+        const share = total > 0 ? (r.val / total) * 100 : 0;
+        const barW = (r.val / maxT) * 100;
+        return `
+          <div onclick="openTradeDrill('${r.key}', 'purchase', '${mode}')" class="p-3 rounded-xl bg-hu-bg/60 border border-hu-border hover:border-hu-amber cursor-pointer transition-all">
+            <div class="flex justify-between text-xs mb-1.5">
+              <span class="font-bold text-hu-cream">${r.name}</span>
+              <span class="font-display font-bold text-hu-amber num">${formatAED(r.val)}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="flex-1 h-2 rounded-full bg-hu-surface overflow-hidden">
+                <div class="bar-fill h-full bg-hu-amber/80 rounded-full" style="width: ${barW.toFixed(1)}%"></div>
+              </div>
+              <span class="text-[11px] text-hu-sage num w-10 text-right">${formatPct(share)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // TAB 4: FINANCE (CAPITAL, OPEX & ROI)
+    // =========================================================================
+    function setFinanceMode(mode) {
+      state.finance.mode = mode;
+      document.querySelectorAll('.fin-mode-btn').forEach(btn => {
+        const active = btn.dataset.mode === mode;
+        btn.className = active
+          ? 'fin-mode-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-hu-lime text-hu-bg transition-all'
+          : 'fin-mode-btn px-3.5 py-2 rounded-lg text-xs font-bold text-hu-sage hover:text-hu-cream transition-all';
+      });
+      renderFinance();
+    }
+
+    function setFinancePeriod(period) {
+      state.finance.period = period;
+      document.querySelectorAll('.ff-period-btn').forEach(btn => {
+        const active = btn.dataset.fp === period;
+        btn.className = active
+          ? 'ff-period-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-hu-lime text-hu-bg border border-hu-lime'
+          : 'ff-period-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-hu-surfaceLight text-hu-cream border border-hu-border hover:border-hu-lime';
+      });
+      renderFinance();
+    }
+
+    function renderFinance() {
+      const { mode, period } = state.finance;
+
+      const yrSales = scaleFromDaily(sumSalesDaily('combined'), 'yearly');
+      const yrCogs = scaleFromDaily(sumPurchaseDaily('combined'), 'yearly');
+      const yrOpex = sumFinanceYearly('combined');
+      const yrNet = yrSales - yrCogs - yrOpex;
+      const netMargin = yrSales > 0 ? (yrNet / yrSales) * 100 : 0;
+      const opexRoi = yrOpex > 0 ? (yrNet / yrOpex) * 100 : 0;
+      const paybackMonths = yrNet > 0 ? (yrOpex / (yrNet / 12)).toFixed(1) : '—';
+
+      document.getElementById('finance-roi-panel').innerHTML = `
+        <div class="hu-card rounded-2xl p-4">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-hu-sage">Total Capital Deployed (Yr)</div>
+          <div class="font-display font-extrabold text-xl text-hu-cream num mt-1">${formatAED(yrOpex)}</div>
+          <div class="text-[11px] text-hu-sage mt-1">Invested + Planned OpEx</div>
+        </div>
+        <div class="hu-card rounded-2xl p-4">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-hu-sage">Annual Net Profit (Est.)</div>
+          <div class="font-display font-extrabold text-xl text-hu-lime num mt-1">${formatAED(yrNet)}</div>
+          <div class="text-[11px] text-hu-lime font-bold mt-1">${formatPct(netMargin)} Net Margin</div>
+        </div>
+        <div class="hu-card rounded-2xl p-4">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-hu-sage">OpEx Return Ratio</div>
+          <div class="font-display font-extrabold text-xl text-hu-lime num mt-1">${formatPct(opexRoi)}</div>
+          <div class="text-[11px] text-hu-sage mt-1">Net Profit / OpEx</div>
+        </div>
+        <div class="hu-card rounded-2xl p-4 border-hu-lime/35">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-hu-sage">Est. Payback Period</div>
+          <div class="font-display font-extrabold text-2xl text-hu-lime num mt-1">${paybackMonths} mo</div>
+          <div class="text-[11px] text-hu-sage mt-1">Based on 2027 run-rate</div>
+        </div>
+      `;
+
+      const total = scaleFromYearly(sumFinanceYearly(mode), period);
+      document.getElementById('finance-filtered-total').textContent = formatAED(total);
+
+      const items = HU_DATA.financeItems.map(it => {
+        const yrVal = mode === 'invested' ? it.invested : mode === 'planned' ? it.planned : it.yearlyTotal;
+        return { ...it, val: scaleFromYearly(yrVal, period) };
+      }).sort((a, b) => b.val - a.val);
+
+      const maxVal = Math.max(...items.map(i => i.val), 1);
+
+      document.getElementById('finance-items-grid').innerHTML = items.map(it => {
+        const share = total > 0 ? (it.val / total) * 100 : 0;
+        const barW = (it.val / maxVal) * 100;
+        return `
+          <div onclick="openFinanceDrill('${it.id}')" class="p-3.5 rounded-xl bg-hu-bg/60 border border-hu-border hover:border-hu-lime cursor-pointer transition-all group">
+            <div class="flex items-center justify-between text-xs sm:text-sm mb-1.5">
+              <div>
+                <span class="font-bold text-hu-cream group-hover:text-hu-lime transition-colors">${it.name}</span>
+                <div class="text-[11px] text-hu-sage">${it.desc}</div>
+              </div>
+              <div class="text-right shrink-0 ml-3">
+                <div class="font-display font-bold text-hu-lime num">${formatAED(it.val)}</div>
+                <div class="text-[11px] text-hu-sage num">${formatPct(share)}</div>
+              </div>
+            </div>
+            <div class="h-2 rounded-full bg-hu-surface overflow-hidden">
+              <div class="bar-fill h-full bg-hu-lime rounded-full" style="width: ${barW.toFixed(1)}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Finance Cost Head Pie Chart
+      renderDonutChart(
+        'finance-cost-pie',
+        items.map((it, idx) => ({ label: it.name.split(' ')[0], value: it.val, color: CHART_PALETTE[idx % CHART_PALETTE.length], id: it.id })),
+        'OpEx',
+        formatAED(total),
+        (sl) => openFinanceDrill(sl.id)
+      );
+
+      // Proportional Cost Allocation across Trade Channels
+      const totalSalesYr = sumSalesDaily('combined');
+      document.getElementById('finance-allocation-grid').innerHTML = HU_DATA.trades.map(t => {
+        const tShare = sumSalesDaily('combined', t.key, 'ALL') / (totalSalesYr || 1);
+        const alloc = total * tShare;
+        return `
+          <div class="p-3 rounded-xl bg-hu-bg/60 border border-hu-border">
+            <div class="flex justify-between text-xs mb-1.5">
+              <span class="font-bold text-hu-cream">${t.name}</span>
+              <span class="font-display font-bold text-hu-cream num">${formatAED(alloc)}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="flex-1 h-2 rounded-full bg-hu-surface overflow-hidden">
+                <div class="bar-fill h-full bg-hu-coral/80 rounded-full" style="width: ${(tShare * 100).toFixed(1)}%"></div>
+              </div>
+              <span class="text-[11px] text-hu-sage num w-10 text-right">${formatPct(tShare * 100)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // LEVEL 3 SLIDE-OVER DRILL-DOWN DRAWER
+    // =========================================================================
+    function openDrill(tag, title, badgeText, isReal, htmlBody) {
+      document.getElementById('drill-tag').textContent = tag;
+      document.getElementById('drill-title').textContent = title;
+      const badge = document.getElementById('drill-badge');
+      badge.textContent = badgeText;
+      badge.className = isReal
+        ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-hu-lime/20 text-hu-lime border border-hu-lime/30'
+        : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-hu-amber/20 text-hu-amber border border-hu-amber/30';
+      document.getElementById('drill-body').innerHTML = htmlBody;
+      document.getElementById('drill-backdrop').classList.add('open');
+      document.getElementById('drill-drawer').classList.add('open');
+    }
+
+    function closeDrill() {
+      document.getElementById('drill-backdrop').classList.remove('open');
+      document.getElementById('drill-drawer').classList.remove('open');
+    }
+
+    function openProductDrill(prodName, section, mode) {
+      const isSales = section === 'sales';
+      const daily = isSales ? sumSalesDaily(mode, 'ALL', prodName) : sumPurchaseDaily(mode, 'ALL', prodName);
+      const totalDaily = isSales ? sumSalesDaily(mode) : sumPurchaseDaily(mode);
+      const share = totalDaily > 0 ? (daily / totalDaily) * 100 : 0;
+      const isReal = isSales && mode === 'current';
+
+      const crossRows = HU_DATA.trades.map(t => {
+        const valDaily = isSales ? getSalesCellDaily(t.key, prodName, mode) : getPurchaseCellDaily(t.key, prodName, mode);
+        const pct = daily > 0 ? (valDaily / daily) * 100 : 0;
+        return `
+          <div class="p-2.5 rounded-xl bg-hu-bg/60 border border-hu-border flex items-center justify-between text-xs">
+            <span class="text-hu-cream font-medium">${t.name}</span>
+            <div class="text-right">
+              <div class="font-bold text-hu-lime num">${formatAED(valDaily)}/day</div>
+              <div class="text-[10px] text-hu-sage num">${formatPct(pct)} share</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      openDrill(
+        `${isSales ? 'Sales' : 'Purchase'} • Product Category`,
+        prodName,
+        isReal ? 'Real Data (PDF)' : 'Placeholder / Mixed',
+        isReal,
+        `
+          <div class="grid grid-cols-2 gap-3 text-center">
+            <div class="p-3 rounded-xl bg-hu-surface border border-hu-border">
+              <div class="text-[11px] text-hu-sage">Daily</div>
+              <div class="font-display font-bold text-base text-hu-lime num">${formatAED(scaleFromDaily(daily, 'daily'))}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-hu-surface border border-hu-border">
+              <div class="text-[11px] text-hu-sage">Weekly</div>
+              <div class="font-display font-bold text-base text-hu-cream num">${formatAED(scaleFromDaily(daily, 'weekly'))}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-hu-surface border border-hu-border">
+              <div class="text-[11px] text-hu-sage">Monthly</div>
+              <div class="font-display font-bold text-base text-hu-cream num">${formatAED(scaleFromDaily(daily, 'monthly'))}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-hu-surface border border-hu-lime/30">
+              <div class="text-[11px] text-hu-sage">Yearly (2027)</div>
+              <div class="font-display font-bold text-base text-hu-lime num">${formatAED(scaleFromDaily(daily, 'yearly'))}</div>
+            </div>
+          </div>
+          <div class="text-xs text-hu-sage flex justify-between px-1">
+            <span>Contribution to ${isSales ? 'Sales' : 'Purchase'} Total:</span>
+            <span class="text-hu-lime font-bold num">${formatPct(share)}</span>
+          </div>
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-hu-sage mb-2.5">Trade Channel Split (Daily)</h4>
+            <div class="space-y-2">${crossRows}</div>
+          </div>
+        `
+      );
+    }
+
+    function openTradeDrill(tradeKey, section, mode) {
+      const isSales = section === 'sales';
+      const daily = isSales ? sumSalesDaily(mode, tradeKey, 'ALL') : sumPurchaseDaily(mode, tradeKey, 'ALL');
+      const totalDaily = isSales ? sumSalesDaily(mode) : sumPurchaseDaily(mode);
+      const share = totalDaily > 0 ? (daily / totalDaily) * 100 : 0;
+      const isReal = isSales && mode === 'current';
+
+      const crossRows = HU_DATA.products.map(pr => {
+        const valDaily = isSales ? getSalesCellDaily(tradeKey, pr, mode) : getPurchaseCellDaily(tradeKey, pr, mode);
+        const pct = daily > 0 ? (valDaily / daily) * 100 : 0;
+        return { pr, valDaily, pct };
+      }).sort((a, b) => b.valDaily - a.valDaily).map(r => `
+        <div class="p-2.5 rounded-xl bg-hu-bg/60 border border-hu-border flex items-center justify-between text-xs">
+          <span class="text-hu-cream font-medium">${r.pr}</span>
+          <div class="text-right">
+            <div class="font-bold text-hu-lime num">${formatAED(r.valDaily)}/day</div>
+            <div class="text-[10px] text-hu-sage num">${formatPct(r.pct)} share</div>
+          </div>
+        </div>
+      `).join('');
+
+      openDrill(
+        `${isSales ? 'Sales' : 'Purchase'} • Trade Channel`,
+        getTradeName(tradeKey),
+        isReal ? 'Real Data (PDF)' : 'Placeholder / Mixed',
+        isReal,
+        `
+          <div class="grid grid-cols-2 gap-3 text-center">
+            <div class="p-3 rounded-xl bg-hu-surface border border-hu-border">
+              <div class="text-[11px] text-hu-sage">Daily</div>
+              <div class="font-display font-bold text-base text-hu-lime num">${formatAED(scaleFromDaily(daily, 'daily'))}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-hu-surface border border-hu-border">
+              <div class="text-[11px] text-hu-sage">Weekly</div>
+              <div class="font-display font-bold text-base text-hu-cream num">${formatAED(scaleFromDaily(daily, 'weekly'))}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-hu-surface border border-hu-border">
+              <div class="text-[11px] text-hu-sage">Monthly</div>
+              <div class="font-display font-bold text-base text-hu-cream num">${formatAED(scaleFromDaily(daily, 'monthly'))}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-hu-surface border border-hu-lime/30">
+              <div class="text-[11px] text-hu-sage">Yearly (2027)</div>
+              <div class="font-display font-bold text-base text-hu-lime num">${formatAED(scaleFromDaily(daily, 'yearly'))}</div>
+            </div>
+          </div>
+          <div class="text-xs text-hu-sage flex justify-between px-1">
+            <span>Contribution to ${isSales ? 'Sales' : 'Purchase'} Total:</span>
+            <span class="text-hu-lime font-bold num">${formatPct(share)}</span>
+          </div>
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-hu-sage mb-2.5">All 10 Product Categories (Daily)</h4>
+            <div class="space-y-2">${crossRows}</div>
+          </div>
+        `
+      );
+    }
+
+    function openFinanceDrill(itemId) {
+      const item = HU_DATA.financeItems.find(x => x.id === itemId);
+      if (!item) return;
+      const totalYr = sumFinanceYearly('combined');
+      const share = totalYr > 0 ? (item.yearlyTotal / totalYr) * 100 : 0;
+
+      openDrill(
+        'Finance • Operating Expense',
+        item.name,
+        'Placeholder Data',
+        false,
+        `
+          <p class="text-sm text-hu-sage leading-relaxed">${item.desc}</p>
+          <div class="grid grid-cols-2 gap-3 text-center">
+            <div class="p-3 rounded-xl bg-hu-surface border border-hu-border">
+              <div class="text-[11px] text-hu-sage">Daily</div>
+              <div class="font-display font-bold text-base text-hu-cream num">${formatAED(scaleFromYearly(item.yearlyTotal, 'daily'))}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-hu-surface border border-hu-border">
+              <div class="text-[11px] text-hu-sage">Weekly</div>
+              <div class="font-display font-bold text-base text-hu-cream num">${formatAED(scaleFromYearly(item.yearlyTotal, 'weekly'))}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-hu-surface border border-hu-border">
+              <div class="text-[11px] text-hu-sage">Monthly</div>
+              <div class="font-display font-bold text-base text-hu-cream num">${formatAED(scaleFromYearly(item.yearlyTotal, 'monthly'))}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-hu-surface border border-hu-lime/30">
+              <div class="text-[11px] text-hu-sage">Yearly (2027)</div>
+              <div class="font-display font-bold text-base text-hu-lime num">${formatAED(item.yearlyTotal)}</div>
+            </div>
+          </div>
+          <div class="space-y-2.5 pt-2">
+            <div class="p-3 rounded-xl bg-hu-bg/60 border border-hu-border flex justify-between text-xs">
+              <span class="text-hu-sage">Already Invested</span>
+              <span class="font-bold text-hu-lime num">${formatAED(item.invested)}</span>
+            </div>
+            <div class="p-3 rounded-xl bg-hu-bg/60 border border-hu-border flex justify-between text-xs">
+              <span class="text-hu-sage">Need to Invest / Planned</span>
+              <span class="font-bold text-hu-amber num">${formatAED(item.planned)}</span>
+            </div>
+            <div class="p-3 rounded-xl bg-hu-bg/60 border border-hu-border flex justify-between text-xs">
+              <span class="text-hu-sage">Share of Total OpEx</span>
+              <span class="font-bold text-hu-cream num">${formatPct(share)}</span>
+            </div>
+          </div>
+        `
+      );
+    }
+
+    // =========================================================================
+    // FULLSCREEN & KEYBOARD SHORTCUTS
+    // =========================================================================
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      const isFs = !!document.fullscreenElement;
+      document.getElementById('fs-enter').classList.toggle('hidden', isFs);
+      document.getElementById('fs-exit').classList.toggle('hidden', !isFs);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') switchTab((state.activeTab + 1) % 4);
+      if (e.key === 'ArrowLeft') switchTab((state.activeTab + 3) % 4);
+      if (e.key === 'Escape') closeDrill();
+    });
+
+    window.addEventListener('load', () => {
+      updateTabIndicator();
+      renderOverview();
+      renderSales();
+      renderPurchase();
+      renderFinance();
+    });
+
+    window.addEventListener('resize', updateTabIndicator);
+      function renderStory() {
+      const p = state.overviewPeriod, k = document.getElementById('whatif').value / 100;
+      const sales = scaleFromDaily(sumSalesDaily('combined'), p) * k;
+      const goods = scaleFromDaily(sumPurchaseDaily('total'), p) * k;
+      const run = scaleFromYearly(sumFinanceYearly('invested') + sumFinanceYearly('planned'), p);
+      const profit = sales - goods - run, up = profit >= 0;
+      const g = Math.round(goods / sales * 100), r = Math.round(run / sales * 100);
+      const diff = Math.abs(100 - g - r);
+      const YEL = '#e0a100', BLUE = '#2f7bf0', END = up ? '#22a845' : '#e0362c';
+      // In a loss, the last dots of running costs turn red: the part sales do not cover
+      const dots = [[g, YEL], [up ? r : Math.max(0, r - diff), BLUE], [diff, END]];
+      document.getElementById('whatif-val').textContent = Math.round(k * 100) + '%';
+      document.getElementById('story-title').textContent = `${HU_DATA.periodMeta[p].label}: we sell ${formatAED(sales)} and ${up ? 'keep' : 'lose'} ${formatAED(Math.abs(profit))}`;
+      document.getElementById('coins').innerHTML = dots.map(([n, c]) => `<i style="background:${c}"></i>`.repeat(n)).join('');
+      document.getElementById('coin-note').textContent = up ? 'Each dot is 1 AED out of every 100 AED sold.' : 'Blue and red together are running costs. Red is the part sales do not cover.';
+      document.getElementById('story-key').innerHTML =
+        `<span style="background:${YEL}">Goods ${g}%</span><span style="background:${BLUE}">Running cost ${r}%</span><span class="blink" style="background:${END}">${up ? 'Profit' : 'Loss'} ${diff}%</span>`;
+    }
+
+    const baseOverview = renderOverview;
+    renderOverview = function () { baseOverview(); renderStory(); };
+  </script>
+</body>
+</html>
